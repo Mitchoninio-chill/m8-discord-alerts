@@ -1,4 +1,5 @@
 name: Weekly Gentle Mates Calendar
+# Runs independently from the news feeds to keep the weekly post fast.
 
 on:
   schedule:
