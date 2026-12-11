@@ -823,7 +823,7 @@ def fetch_match_calendar():
     raw_lines = raw.replace("\r\n", "\n").replace("\r", "\n").split("\n")
     lines = []
     for line in raw_lines:
-        if line.startswith((" ", "\\t")) and lines:
+        if line.startswith((" ", "\t")) and lines:
             lines[-1] += line[1:]
         else:
             lines.append(line)
@@ -918,7 +918,7 @@ def build_weekly_calendar_item():
         "━━━━━━━━━━━━━━━━━━━━━━━━━━",
     ])
 
-    description = "\\n".join(lines)
+    description = "\n".join(lines)
     content_key = "|".join(
         f"{event['start'].isoformat()}:{event['summary']}"
         for event in weekly_events
