@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - "calendar.py"
+      - "m8_calendar.py"
       - ".github/workflows/calendar.yml"
 
 permissions:
@@ -26,7 +26,7 @@ jobs:
           python-version: "3.12"
 
       - name: Generate weekly calendar RSS
-        run: python calendar.py
+        run: python m8_calendar.py
 
       - name: Save calendar RSS
         run: |
