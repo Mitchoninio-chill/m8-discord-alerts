@@ -140,29 +140,14 @@ MATCH_KEYWORDS = [
     "vs",
     "versus",
     "contre",
-    "resultat",
-    "resultats",
-    "score",
     "live score",
+    "score on",
     "fixtures",
     "schedule",
-    "calendar",
     "calendrier",
-    "victoire",
-    "defaite",
-    "win",
-    "loss",
-    "playoffs",
-    "finale",
-    "demi-finale",
-    "quarterfinal",
-    "semifinal",
-    "grand final",
-    "qualifiers",
-    "phase",
-    "week",
-    "journee",
-    "file en demi-finale",
+    "will face",
+    "face off",
+    "takes on",
 ]
 
 NEWS_KEYWORDS = [
@@ -329,17 +314,61 @@ def is_rumor(title):
     return contains_keyword(title, RUMOR_KEYWORDS)
 
 
+def is_map_result(title):
+    title = normalize(title)
+
+    # Les résultats détaillés d'une map/manche ne doivent pas être publiés.
+    return bool(
+        re.search(r"\bmap\s*\d+\b", title)
+        or re.search(r"\b(?:game|manche)\s*\d+\b", title)
+    )
+
+
+def is_match_related(title):
+    title = normalize(title)
+
+    # Un score final écrit directement dans le titre : Gentle Mates 3-1 Team X.
+    has_score = bool(
+        re.search(r"\b\d+\s*[-–—:]\s*\d+\b", title)
+    )
+
+    return (
+        has_score
+        or contains_keyword(title, MATCH_KEYWORDS)
+    )
+
+
 def is_match(title):
     title = normalize(title)
 
-    # Écarter les anciennes saisons 2000 à 2025.
+    # Écarter les saisons anciennes, mais garder les rencontres de 2026 et 2027.
     if re.search(r"\b20(?:0\d|1\d|2[0-5])\b", title):
         return False
 
     if contains_keyword(title, BETTING_KEYWORDS):
         return False
 
-    return contains_keyword(title, MATCH_KEYWORDS)
+    if is_map_result(title):
+        return False
+
+    # Les articles de bilan de tournoi ne sont pas des fiches de rencontre.
+    recap_phrases = [
+        "file en demi-finale",
+        "lower bracket",
+        "joue sa survie",
+        "deja eliminee",
+        "deja elimine",
+        "elimine du",
+        "elimine de",
+        "reaches the semifinals",
+        "into the semifinals",
+        "advances to the semifinals",
+    ]
+
+    if any(phrase in title for phrase in recap_phrases):
+        return False
+
+    return is_match_related(title)
 
 
 def is_relevant(title, url, category):
@@ -362,12 +391,13 @@ def is_relevant(title, url, category):
 
         return is_match(title)
 
-    # Actualités générales.
+    # Actualités générales : ne jamais y mélanger une fiche de match,
+    # un score final ou un résultat détaillé par map.
     if category == "actualites":
         if is_transfer(title):
             return False
 
-        if is_match(title):
+        if is_match_related(title):
             return False
 
         return (
