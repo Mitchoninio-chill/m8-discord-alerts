@@ -13,6 +13,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: gentle-mates-calendar-rss
+  cancel-in-progress: true
+
 jobs:
   calendar:
     runs-on: ubuntu-latest
