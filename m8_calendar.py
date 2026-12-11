@@ -1,5 +1,8 @@
 import hashlib
+import json
+import os
 import re
+import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
@@ -149,6 +152,108 @@ def fetch_all_events():
     return all_events
 
 
+
+PANDASCORE_API = "https://api.pandascore.co"
+PANDASCORE_TOKEN = os.environ.get("PANDASCORE_API_TOKEN", "").strip()
+
+
+def pandascore_get(path, params=None):
+    """Call PandaScore using the repository secret; never print the token."""
+    if not PANDASCORE_TOKEN:
+        return None
+    query = urllib.parse.urlencode(params or {})
+    url = f"{PANDASCORE_API}{path}" + (f"?{query}" if query else "")
+    request = urllib.request.Request(
+        url,
+        headers={
+            "Authorization": f"Bearer {PANDASCORE_TOKEN}",
+            "Accept": "application/json",
+            "User-Agent": "GentleMatesCalendar/1.0",
+        },
+    )
+    with urllib.request.urlopen(request, timeout=25) as response:
+        return json.loads(response.read().decode("utf-8"))
+
+
+def pandascore_game_name(match):
+    videogame = match.get("videogame") or {}
+    title = match.get("videogame_title") or {}
+    name = title.get("name") or videogame.get("name") or "Esport"
+    aliases = {
+        "Counter-Strike": "Counter-Strike 2",
+        "CS:GO": "Counter-Strike 2",
+        "Call of Duty": "Call of Duty",
+        "Rocket League": "Rocket League",
+        "VALORANT": "VALORANT",
+    }
+    return aliases.get(name, name)
+
+
+def pandascore_opponents(match):
+    names = []
+    for entry in match.get("opponents") or []:
+        opponent = entry.get("opponent") or {}
+        name = opponent.get("name")
+        if name:
+            names.append(name)
+    return " vs ".join(names) if names else (match.get("name") or "Adversaire à confirmer")
+
+
+def fetch_pandascore_events(week_start, week_end):
+    """Fetch all Gentle Mates team fixtures/results, including dynamically filled bracket opponents."""
+    if not PANDASCORE_TOKEN:
+        print("[PandaScore] Secret absent : conservation des calendriers ICS uniquement.")
+        return []
+
+    try:
+        teams = pandascore_get(
+            "/teams",
+            {"search[name]": "Gentle Mates", "per_page": 100},
+        ) or []
+    except Exception as error:
+        print(f"[PandaScore] Recherche des équipes impossible : {error}")
+        return []
+
+    gm_teams = [
+        team for team in teams
+        if "gentle mates" in (team.get("name") or "").casefold()
+        and team.get("id") is not None
+    ]
+    if not gm_teams:
+        print("[PandaScore] Aucune équipe Gentle Mates trouvée.")
+        return []
+
+    found = {}
+    for team in gm_teams:
+        try:
+            matches = pandascore_get(
+                f"/teams/{team['id']}/matches",
+                {"per_page": 100, "sort": "-begin_at"},
+            ) or []
+            for match in matches:
+                match_id = match.get("id")
+                raw_date = match.get("scheduled_at") or match.get("begin_at")
+                if not match_id or not raw_date:
+                    continue
+                try:
+                    start = datetime.fromisoformat(raw_date.replace("Z", "+00:00")).astimezone(PARIS_TZ)
+                except (TypeError, ValueError):
+                    continue
+                if not (week_start <= start < week_end):
+                    continue
+                found[match_id] = {
+                    "start": start,
+                    "game": pandascore_game_name(match),
+                    "summary": pandascore_opponents(match),
+                    "status": match.get("status") or "not_started",
+                    "source": "PandaScore",
+                }
+        except Exception as error:
+            print(f"[PandaScore] Matchs de {team.get('name', team['id'])} indisponibles : {error}")
+
+    print(f"[PandaScore] {len(found)} matchs Gentle Mates trouvés dans la semaine.")
+    return list(found.values())
+
 def build_calendar_item():
     now_utc = datetime.now(timezone.utc)
     now_paris = now_utc.astimezone(PARIS_TZ)
@@ -161,6 +266,15 @@ def build_calendar_item():
     )
 
     events = fetch_all_events()
+    api_events = fetch_pandascore_events(week_start, week_end)
+    # PandaScore complète les flux ICS avec les horaires/résultats mis à jour
+    # et les adversaires qui se remplissent après les matchs précédents.
+    known = {(e['start'].isoformat(), e['game'], e['summary']) for e in events}
+    for event in api_events:
+        signature = (event['start'].isoformat(), event['game'], event['summary'])
+        if signature not in known:
+            events.append(event)
+            known.add(signature)
     # Afficher toute la semaine, y compris les matchs déjà joués :
     # cela évite de faire disparaître les rencontres du jour après leur heure.
     weekly_events = [
@@ -204,8 +318,11 @@ def build_calendar_item():
     # Deux espaces avant chaque retour forcent l'affichage sur une nouvelle
     # ligne dans les rendus Markdown d'embed Discord.
     description = "  \n".join(lines)
+    # Un nouvel identifiant RSS est créé uniquement si le calendrier change,
+    # pour que MEE6 publie une mise à jour sans répéter le même contenu.
+    content_hash = hashlib.sha256(description.encode('utf-8')).hexdigest()
     guid = hashlib.sha256(
-        f"gentle-mates-weekly-calendar-v3:{monday}".encode("utf-8")
+        f"gentle-mates-calendar-v4:{monday}:{content_hash}".encode("utf-8")
     ).hexdigest()
 
     return {
