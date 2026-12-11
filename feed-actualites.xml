@@ -1,64 +1,107 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
-  <channel>
-    <title>M8 - Actualités</title>
-    <link>https://www.gentlemates.fr/esports</link>
-    <description>Flux automatique Gentle Mates - Actualités esport, matchs et transferts.</description>
-    <item>
-      <title>kozzy on why he chose Gentle Mates: “It looked more promising than the other options.” - Sheep Esports</title>
-      <link>https://news.google.com/rss/articles/CBMixAFBVV95cUxOTFZCVzczeGs2ZW5zU2tEVFozTzBDU25IOFM4WG8tMjlnNnZTajI5NWJKZ2U0RXdQbVN5Wkk2ZW1pS1RUdTViX1p3ZU9JMHBLLUNoNVNBLWkweVA3eHF2aFkzNWhHU3hfaDNvc2g1ZTFuRk1IWThiYjFNZmRLWjBINHc4TVA2ZUszMjVvRWpHa0JtVm5ySThFZlBKNEVtZkFVek8ybFJrZHVfVVdOdXU0LS1ObktTeTU1NUpFSW5waHlwQnJZ?oc=5</link>
-      <guid isPermaLink="false">8d68935a1d8ebbb181874be762c2a57138f3f4ef623468dab39e24034d4568d4</guid>
-      <description>kozzy on why he chose Gentle Mates: “It looked more promising than the other options.” Sheep Esports&lt;br/&gt;&lt;br/&gt;Source : Sheep Esports&lt;br/&gt;&lt;a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxOTFZCVzczeGs2ZW5zU2tEVFozTzBDU25IOFM4WG8tMjlnNnZTajI5NWJKZ2U0RXdQbVN5Wkk2ZW1pS1RUdTViX1p3ZU9JMHBLLUNoNVNBLWkweVA3eHF2aFkzNWhHU3hfaDNvc2g1ZTFuRk1IWThiYjFNZmRLWjBINHc4TVA2ZUszMjVvRWpHa0JtVm5ySThFZlBKNEVtZkFVek8ybFJrZHVfVVdOdXU0LS1ObktTeTU1NUpFSW5waHlwQnJZ?oc=5"&gt;Lire l'article&lt;/a&gt;&lt;br/&gt;&lt;br/&gt;Suivi automatique : Gentle Mates</description>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>Pourquoi Gentle Mates a choisi Rainbow Six Siege - E.SPORT.FR</title>
-      <link>https://news.google.com/rss/articles/CBMijAFBVV95cUxONXpRYzJYcHE0Yk0xT3pIbXRsVnhIa0wtUUhCYzhkOGppeVRNTUt6Tm1qMmxJYUhwNVNRZHNfX0VyZU91dlJjYnBZWGlkOHlXU1NRUEJOWWVsRVFaaldGanh3S2o3Y2MyTGJWU0FidzlieV9FdFZaU0tLZjV3eHhZUjNPRVc5aldfZE9INA?oc=5</link>
-      <guid isPermaLink="false">9787af6625cd6b7d5b9e6e493a02c0de1adf890b5814da7069c868a4e147f06f</guid>
-      <description>Pourquoi Gentle Mates a choisi Rainbow Six Siege E.SPORT.FR&lt;br/&gt;&lt;br/&gt;Source : E.SPORT.FR&lt;br/&gt;&lt;a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxONXpRYzJYcHE0Yk0xT3pIbXRsVnhIa0wtUUhCYzhkOGppeVRNTUt6Tm1qMmxJYUhwNVNRZHNfX0VyZU91dlJjYnBZWGlkOHlXU1NRUEJOWWVsRVFaaldGanh3S2o3Y2MyTGJWU0FidzlieV9FdFZaU0tLZjV3eHhZUjNPRVc5aldfZE9INA?oc=5"&gt;Lire l'article&lt;/a&gt;&lt;br/&gt;&lt;br/&gt;Suivi automatique : Gentle Mates</description>
-      <pubDate>Sat, 28 Nov 2026 19:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>Esport : Gentle Mates dévoile ses rosters pour 2027 : Sports - Orange - Sports - Orange</title>
-      <link>https://news.google.com/rss/articles/CBMiyAFBVV95cUxNU1VpajRpVGREcGFqN0EwMTktSTRvSlhBSndOU2FaMGYzUUpnczdUZUVOcnE5VmZPMThkY1JsOThxQTk1bFFtUVltbUpuSTZkcXV1d19jaF9UZTdSbzlhd0pIbkpLRUVxZzI5ZXZRQmNJa2ItamN3c0NFbjVOQWhDNXJHZF9lNUxwdkFOZnRCQ2ttb25yQkx1ZGtvdnFOeGFUcy03RGJreHNKZmVyLUJUR0psNi1IdUtrQ3lrRGVXaW55c2VNeHNRTNIBxwFBVV95cUxQcGVNeE9mbS02QVVQbXhNV2VPZ29vWWthSjc2elRMSEc5cURvM2owbFhaU21LR0lhemVKb2ZGQ18wcXctMDFGTWtLZC1VU2M0UUxrdWdQZDFVYzlYd1ZzX19rcTVXdS1wTlNrcHJ0OWk5cTdsaUZzbzMzMXZEcUV0c2twRVdtd21BblNkNXFWMWgwQXlVNHBwTng2SndxTGZ0Ml8wMEg4em5CVTFDMUU0d0FCQVV1U3UxaVNtUFZTdzFVQ0hGZ3E0?oc=5</link>
-      <guid isPermaLink="false">74bacad0fb1d245146b002797182746ef60886a8398a2e5ac1f798db42bad3ab</guid>
-      <description>Esport : Gentle Mates dévoile ses rosters pour 2027 : Sports - Orange Sports - Orange&lt;br/&gt;&lt;br/&gt;Source : Sports - Orange&lt;br/&gt;&lt;a href="https://news.google.com/rss/articles/CBMiyAFBVV95cUxNU1VpajRpVGREcGFqN0EwMTktSTRvSlhBSndOU2FaMGYzUUpnczdUZUVOcnE5VmZPMThkY1JsOThxQTk1bFFtUVltbUpuSTZkcXV1d19jaF9UZTdSbzlhd0pIbkpLRUVxZzI5ZXZRQmNJa2ItamN3c0NFbjVOQWhDNXJHZF9lNUxwdkFOZnRCQ2ttb25yQkx1ZGtvdnFOeGFUcy03RGJreHNKZmVyLUJUR0psNi1IdUtrQ3lrRGVXaW55c2VNeHNRTNIBxwFBVV95cUxQcGVNeE9mbS02QVVQbXhNV2VPZ29vWWthSjc2elRMSEc5cURvM2owbFhaU21LR0lhemVKb2ZGQ18wcXctMDFGTWtLZC1VU2M0UUxrdWdQZDFVYzlYd1ZzX19rcTVXdS1wTlNrcHJ0OWk5cTdsaUZzbzMzMXZEcUV0c2twRVdtd21BblNkNXFWMWgwQXlVNHBwTng2SndxTGZ0Ml8wMEg4em5CVTFDMUU0d0FCQVV1U3UxaVNtUFZTdzFVQ0hGZ3E0?oc=5"&gt;Lire l'article&lt;/a&gt;&lt;br/&gt;&lt;br/&gt;Suivi automatique : Gentle Mates</description>
-      <pubDate>Thu, 26 Nov 2026 08:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>Rainbow Six, des rosters XXL, un Major à Paris… Gentle Mates voit grand pour 2027 - E.SPORT.FR</title>
-      <link>https://news.google.com/rss/articles/CBMitAFBVV95cUxNeDg0b2lHVUdWYllwWk5SWmpnUlRQY2JFMFdmWEdiVWROUGhySWRQV3Rjc256Nkt5MzYzT1JCUm9vbEFwREpqZEVNcGNEM3VmdUotMVhfcGN3akxmQ0dKMjBBdlBObkJRNGwzYXFWU0RlSEtwVDZ0SVlpUUd0UWdocDBzRkVhS1B1SVFnaTVSc0YxNWROS3plNll5LVZBM01NMTFrRUhJV3pSUjJnNHJBZEFMbXo?oc=5</link>
-      <guid isPermaLink="false">cd99fb0ec0fdb8e07f88cccb1ccae5e3dca61060f039a8b674984f48200a0c6c</guid>
-      <description>Rainbow Six, des rosters XXL, un Major à Paris… Gentle Mates voit grand pour 2027 E.SPORT.FR&lt;br/&gt;&lt;br/&gt;Source : E.SPORT.FR&lt;br/&gt;&lt;a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxNeDg0b2lHVUdWYllwWk5SWmpnUlRQY2JFMFdmWEdiVWROUGhySWRQV3Rjc256Nkt5MzYzT1JCUm9vbEFwREpqZEVNcGNEM3VmdUotMVhfcGN3akxmQ0dKMjBBdlBObkJRNGwzYXFWU0RlSEtwVDZ0SVlpUUd0UWdocDBzRkVhS1B1SVFnaTVSc0YxNWROS3plNll5LVZBM01NMTFrRUhJV3pSUjJnNHJBZEFMbXo?oc=5"&gt;Lire l'article&lt;/a&gt;&lt;br/&gt;&lt;br/&gt;Suivi automatique : Gentle Mates</description>
-      <pubDate>Thu, 26 Nov 2026 08:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>M8 Vatira: "We were going to put this roster together no matter what" - Sheep Esports</title>
-      <link>https://news.google.com/rss/articles/CBMiwwFBVV95cUxNaUNkMGdCckhlMWc4dVl1Uk1Bb2hLME94UUNfZkJKSGNXNXdpMnZOcktadUFXUi1iTVJYUURjLTNSRjY5UWVhb2RMVmdHaUlXbS1lLVYxanh0WlR3ZDdGeGI2VFNFaWFOY1BrOXljeEdycnRhM1pmSjhNTlJoUTJuQVcteEw5QkpCMEtzQm91VWFzOVI5MDlIOGpFTkpBeHJtZ1NQMmtmMFFOZDJwdGk1SlNoamdKaW1JcXNVQWZzLUxGN00?oc=5</link>
-      <guid isPermaLink="false">abfa9b68065cb621df33ff8084731c8fb5fd71ebbb62a26dfb93cb70b6b1ce42</guid>
-      <description>M8 Vatira: "We were going to put this roster together no matter what" Sheep Esports&lt;br/&gt;&lt;br/&gt;Source : Sheep Esports&lt;br/&gt;&lt;a href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxNaUNkMGdCckhlMWc4dVl1Uk1Bb2hLME94UUNfZkJKSGNXNXdpMnZOcktadUFXUi1iTVJYUURjLTNSRjY5UWVhb2RMVmdHaUlXbS1lLVYxanh0WlR3ZDdGeGI2VFNFaWFOY1BrOXljeEdycnRhM1pmSjhNTlJoUTJuQVcteEw5QkpCMEtzQm91VWFzOVI5MDlIOGpFTkpBeHJtZ1NQMmtmMFFOZDJwdGk1SlNoamdKaW1JcXNVQWZzLUxGN00?oc=5"&gt;Lire l'article&lt;/a&gt;&lt;br/&gt;&lt;br/&gt;Suivi automatique : Gentle Mates</description>
-      <pubDate>Thu, 26 Nov 2026 08:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>M8 Boaster: "It was the right time to try a different project" - Sheep Esports</title>
-      <link>https://news.google.com/rss/articles/CBMipgFBVV95cUxNWTJEX01WRVVsdWJMbC1kd25sQThnWklmLWpkODVSWm5vX0ZUblFMZHVLZm16dkhxYV9GaDR1NHRIcjdWamJPOVVxZWxxc3NiQlc4eUxUMHJidjVyajM4NkhaZHhxcW5wMHpxaDFpMGw2enpWYUNFVHVEUHA0ZGJTVnIybU45TE9aR2ktMlBmNWEzWld6b1YxcjNkUnhLXzQ0NEhnQkpB?oc=5</link>
-      <guid isPermaLink="false">655eb1210a3929deb9edab98f582dbf023bac6d8df82330897ae8affe0154be8</guid>
-      <description>M8 Boaster: "It was the right time to try a different project" Sheep Esports&lt;br/&gt;&lt;br/&gt;Source : Sheep Esports&lt;br/&gt;&lt;a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxNWTJEX01WRVVsdWJMbC1kd25sQThnWklmLWpkODVSWm5vX0ZUblFMZHVLZm16dkhxYV9GaDR1NHRIcjdWamJPOVVxZWxxc3NiQlc4eUxUMHJidjVyajM4NkhaZHhxcW5wMHpxaDFpMGw2enpWYUNFVHVEUHA0ZGJTVnIybU45TE9aR2ktMlBmNWEzWld6b1YxcjNkUnhLXzQ0NEhnQkpB?oc=5"&gt;Lire l'article&lt;/a&gt;&lt;br/&gt;&lt;br/&gt;Suivi automatique : Gentle Mates</description>
-      <pubDate>Thu, 26 Nov 2026 08:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>Gentle Mates Confirm Valorant Roster &amp; Entry Into R6 Esports - Insider Gaming</title>
-      <link>https://news.google.com/rss/articles/CBMickFVX3lxTE9KaGF1V0FkRjdkNS1OMkx2YmlkV0dfaVh2VVpMUlpVTGtwUm9JQW1HV1lfaEREcGFVQWRiTFdVVVh0NUdPeW8wNmlWdVV1V09PakNDUkhueEZFNlVQVXE4SU1LbVZlNE84ZlVueTJRQVlpUQ?oc=5</link>
-      <guid isPermaLink="false">d46c134d11f3b1e79d8c15aa1310114290949ede1ead1a086e12f425f2e071c8</guid>
-      <description>Gentle Mates Confirm Valorant Roster &amp; Entry Into R6 Esports Insider Gaming&lt;br/&gt;&lt;br/&gt;Source : Insider Gaming&lt;br/&gt;&lt;a href="https://news.google.com/rss/articles/CBMickFVX3lxTE9KaGF1V0FkRjdkNS1OMkx2YmlkV0dfaVh2VVpMUlpVTGtwUm9JQW1HV1lfaEREcGFVQWRiTFdVVVh0NUdPeW8wNmlWdVV1V09PakNDUkhueEZFNlVQVXE4SU1LbVZlNE84ZlVueTJRQVlpUQ?oc=5"&gt;Lire l'article&lt;/a&gt;&lt;br/&gt;&lt;br/&gt;Suivi automatique : Gentle Mates</description>
-      <pubDate>Thu, 26 Nov 2026 08:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>Esport : Rainbow Six, un nouveau Major Call of Duty... Gentle Mates présente ses plans pour 2027 - L'Équipe</title>
-      <link>https://news.google.com/rss/articles/CBMi1gFBVV95cUxPVW5ZSFlwRnAyMm9RSEFEa0J5X25UdUp1TE9vamppZW1wWUZOX0s4TU9JRzNTUzNfUUZhOVpNNGUzNnFOdGwtR0MzaVlFUjNRcGNTa2Y0OC1STUlNTFhUdEFuSi1wOUxRSHBwazlZa011V1kwOXlLU0JZYTN1TlBOTlgwS3ZxTFktU1RGZFlvb1E0MndMOUxZTmVsVW01NkZQS0RxU2Qyb3draEhSY1ZjbVhzV1N5TXRXdlRWR3pldWc3bUJlRlZfNlhQM08tMF9PaWxPb2pB?oc=5</link>
-      <guid isPermaLink="false">1889813df0fe8165e5d5d635562534938fa1c8afea5b85674a5c8def068ef3fe</guid>
-      <description>Esport : Rainbow Six, un nouveau Major Call of Duty... Gentle Mates présente ses plans pour 2027 L'Équipe&lt;br/&gt;&lt;br/&gt;Source : L'Équipe&lt;br/&gt;&lt;a href="https://news.google.com/rss/articles/CBMi1gFBVV95cUxPVW5ZSFlwRnAyMm9RSEFEa0J5X25UdUp1TE9vamppZW1wWUZOX0s4TU9JRzNTUzNfUUZhOVpNNGUzNnFOdGwtR0MzaVlFUjNRcGNTa2Y0OC1STUlNTFhUdEFuSi1wOUxRSHBwazlZa011V1kwOXlLU0JZYTN1TlBOTlgwS3ZxTFktU1RGZFlvb1E0MndMOUxZTmVsVW01NkZQS0RxU2Qyb3draEhSY1ZjbVhzV1N5TXRXdlRWR3pldWc3bUJlRlZfNlhQM08tMF9PaWxPb2pB?oc=5"&gt;Lire l'article&lt;/a&gt;&lt;br/&gt;&lt;br/&gt;Suivi automatique : Gentle Mates</description>
-      <pubDate>Wed, 25 Nov 2026 08:00:00 +0000</pubDate>
-    </item>
-  </channel>
+<channel>
+<title>Gentle Mates - Actualités</title>
+<description>Actualités et informations Gentle Mates</description>
+<link>https://www.gentlemates.com/</link>
+<lastBuildDate>Fri, 11 Dec 2026 16:48:25 +0000</lastBuildDate>
+<item>
+<title>kozzy on why he chose Gentle Mates: “It looked more promising than the other options.” - Sheep Esports</title>
+<link>https://news.google.com/rss/articles/CBMixAFBVV95cUxOTFZCVzczeGs2ZW5zU2tEVFozTzBDU25IOFM4WG8tMjlnNnZTajI5NWJKZ2U0RXdQbVN5Wkk2ZW1pS1RUdTViX1p3ZU9JMHBLLUNoNVNBLWkweVA3eHF2aFkzNWhHU3hfaDNvc2g1ZTFuRk1IWThiYjFNZmRLWjBINHc4TVA2ZUszMjVvRWpHa0JtVm5ySThFZlBKNEVtZkFVek8ybFJrZHVfVVdOdXU0LS1ObktTeTU1NUpFSW5waHlwQnJZ?oc=5</link>
+<description>kozzy on why he chose Gentle Mates: “It looked more promising than the other options.” &amp;nbsp;&amp;nbsp; Sheep Esports</description>
+<guid isPermaLink="false">8d68935a1d8ebbb181874be762c2a57138f3f4ef623468dab39e24034d4568d4</guid>
+<pubDate>Thu, 10 Dec 2026 12:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Team Du Sud vs Gentle Mates 0–1 | LFL 2024 Summer Week 6 - Sheep Esports</title>
+<link>https://news.google.com/rss/articles/CBMipwFBVV95cUxNOGttdnVFTHNYaEZDVkdSWDdYaVdISUg0RGQxZFpzZ3BXNFUtV3ZuVml0SFRIZVh5QWtwMzZsTjlLQUpCaVhKWGR6VlQ2czI4QkJ5NDdPVDhkbHZLR3gwT3FEaEh1S1NNUGdMQVNQUmQyTGpNcTh2YktJclFXZVI0SFFGOXFWQmUtTDZYMFU2UWlmWEF6TXRWRDF5bW1pVzctcks1MkZkVQ?oc=5</link>
+<description>Team Du Sud vs Gentle Mates 0–1 | LFL 2024 Summer Week 6 &amp;nbsp;&amp;nbsp; Sheep Esports</description>
+<guid isPermaLink="false">f0f288ee5e1fffa0e92487a8d805482d60fd3e233cceb2771e3fdec2f559cc4d</guid>
+<pubDate>Sun, 06 Dec 2026 03:44:50 +0000</pubDate>
+</item>
+<item>
+<title>Pourquoi Gentle Mates a choisi Rainbow Six Siege - E.SPORT.FR</title>
+<link>https://news.google.com/rss/articles/CBMijAFBVV95cUxONXpRYzJYcHE0Yk0xT3pIbXRsVnhIa0wtUUhCYzhkOGppeVRNTUt6Tm1qMmxJYUhwNVNRZHNfX0VyZU91dlJjYnBZWGlkOHlXU1NRUEJOWWVsRVFaaldGanh3S2o3Y2MyTGJWU0FidzlieV9FdFZaU0tLZjV3eHhZUjNPRVc5aldfZE9INA?oc=5</link>
+<description>Pourquoi Gentle Mates a choisi Rainbow Six Siege &amp;nbsp;&amp;nbsp; E.SPORT.FR</description>
+<guid isPermaLink="false">9787af6625cd6b7d5b9e6e493a02c0de1adf890b5814da7069c868a4e147f06f</guid>
+<pubDate>Sat, 28 Nov 2026 19:00:00 +0000</pubDate>
+</item>
+<item>
+<title>« Je crois vraiment en ce projet » : Boaster affiche ses ambitions chez Gentle Mates - E.SPORT.FR</title>
+<link>https://news.google.com/rss/articles/CBMitAFBVV95cUxNZW1Qa2U1SlRXcm9nUFQ4NmY3dEpOdU1wUlNjNmFEWmZCYU43bTF0S3lBVjJSNXhWWGpvWHBTNXFadE9vNl9vZVQ4S2RtMExxQmVYNkZNbnZwN2ExM255YmtKRTk4QjdwTTRySHZRNm1mTnItWk16UFJjUk1qaTVjaDFxUXNDYzJpMG1VeW9DOGNKa1VweEtzM2xpbWJDWUhwcTE4dnFkRDFCQjJWYmFodS1PWUs?oc=5</link>
+<description>« Je crois vraiment en ce projet » : Boaster affiche ses ambitions chez Gentle Mates &amp;nbsp;&amp;nbsp; E.SPORT.FR</description>
+<guid isPermaLink="false">84098408b698a26f5621c2eb421f9953eeeb6aefee45118d3eb5679759ffca1b</guid>
+<pubDate>Thu, 26 Nov 2026 08:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Rainbow Six, des rosters XXL, un Major à Paris… Gentle Mates voit grand pour 2027 - E.SPORT.FR</title>
+<link>https://news.google.com/rss/articles/CBMitAFBVV95cUxNeDg0b2lHVUdWYllwWk5SWmpnUlRQY2JFMFdmWEdiVWROUGhySWRQV3Rjc256Nkt5MzYzT1JCUm9vbEFwREpqZEVNcGNEM3VmdUotMVhfcGN3akxmQ0dKMjBBdlBObkJRNGwzYXFWU0RlSEtwVDZ0SVlpUUd0UWdocDBzRkVhS1B1SVFnaTVSc0YxNWROS3plNll5LVZBM01NMTFrRUhJV3pSUjJnNHJBZEFMbXo?oc=5</link>
+<description>Rainbow Six, des rosters XXL, un Major à Paris… Gentle Mates voit grand pour 2027 &amp;nbsp;&amp;nbsp; E.SPORT.FR</description>
+<guid isPermaLink="false">cd99fb0ec0fdb8e07f88cccb1ccae5e3dca61060f039a8b674984f48200a0c6c</guid>
+<pubDate>Thu, 26 Nov 2026 08:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Gentle Mates Confirm Valorant Roster &amp; Entry Into R6 Esports - Insider Gaming</title>
+<link>https://news.google.com/rss/articles/CBMickFVX3lxTE9KaGF1V0FkRjdkNS1OMkx2YmlkV0dfaVh2VVpMUlpVTGtwUm9JQW1HV1lfaEREcGFVQWRiTFdVVVh0NUdPeW8wNmlWdVV1V09PakNDUkhueEZFNlVQVXE4SU1LbVZlNE84ZlVueTJRQVlpUQ?oc=5</link>
+<description>Gentle Mates Confirm Valorant Roster &amp; Entry Into R6 Esports &amp;nbsp;&amp;nbsp; Insider Gaming</description>
+<guid isPermaLink="false">d46c134d11f3b1e79d8c15aa1310114290949ede1ead1a086e12f425f2e071c8</guid>
+<pubDate>Thu, 26 Nov 2026 08:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Gentle Mates in Rainbow Six Siege: Lineup Prediction - SiegeGG</title>
+<link>https://news.google.com/rss/articles/CBMimwFBVV95cUxNeXRZa3N2MC1tZEl4ZzlWdTdNR1RfZks5X3dfeTJlYmk3RFpDQ3QtdFFrX0pFNHBhczIxeFB0aTcwRUZtQUVCaGJzd29LN3djLW5xZWVSQzQ2LThXX1JWY3NfcURJdGNHTlJDanBQczczQ05tWEhFQ0F6MHg3QlBuNmY5eHk1NGJkN0c0bUE4dnN0dGw0cWpGMFFISQ?oc=5</link>
+<description>Gentle Mates in Rainbow Six Siege: Lineup Prediction &amp;nbsp;&amp;nbsp; SiegeGG</description>
+<guid isPermaLink="false">385742a9313ab698c94cb4d6f01a973e84ed9b317e8f57586cf8af78e90f3df2</guid>
+<pubDate>Thu, 26 Nov 2026 08:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Esport : Rainbow Six, un nouveau Major Call of Duty... Gentle Mates présente ses plans pour 2027 - L&apos;Équipe</title>
+<link>https://news.google.com/rss/articles/CBMi1gFBVV95cUxPVW5ZSFlwRnAyMm9RSEFEa0J5X25UdUp1TE9vamppZW1wWUZOX0s4TU9JRzNTUzNfUUZhOVpNNGUzNnFOdGwtR0MzaVlFUjNRcGNTa2Y0OC1STUlNTFhUdEFuSi1wOUxRSHBwazlZa011V1kwOXlLU0JZYTN1TlBOTlgwS3ZxTFktU1RGZFlvb1E0MndMOUxZTmVsVW01NkZQS0RxU2Qyb3draEhSY1ZjbVhzV1N5TXRXdlRWR3pldWc3bUJlRlZfNlhQM08tMF9PaWxPb2pB?oc=5</link>
+<description>Esport : Rainbow Six, un nouveau Major Call of Duty... Gentle Mates présente ses plans pour 2027 &amp;nbsp;&amp;nbsp; L&apos;Équipe</description>
+<guid isPermaLink="false">1889813df0fe8165e5d5d635562534938fa1c8afea5b85674a5c8def068ef3fe</guid>
+<pubDate>Wed, 25 Nov 2026 08:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Gentle Mates completed roster for VCT EMEA 2027 - Sheep Esports</title>
+<link>https://news.google.com/rss/articles/CBMilgFBVV95cUxPTmx5UXdKSVYwbTZVYWtiZEJqMGJlbGpBMmhIVVNXUnpPRWl3XzdnemJ1NXZTaUZrakNjYnNJZmEyZGNFNjgtUncwRklEWGkwb3pBclVtZlRBeVc3OUhSb2NzNENtLS0ybm1zQl9qd3JjNTVFSW5fNTFsYk9NcE9OdS0wdzJKaVRzcHR0WHl5bXdKZjJsdHc?oc=5</link>
+<description>Gentle Mates completed roster for VCT EMEA 2027 &amp;nbsp;&amp;nbsp; Sheep Esports</description>
+<guid isPermaLink="false">6a674135bb5fbdcb2a88da31bf548be18e88953bd03e1e6680b05efc4ac100fa</guid>
+<pubDate>Mon, 23 Nov 2026 08:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Gentle Mates 4–1 Team Vitality | Coupe de France Slash 2026 - Sheep Esports</title>
+<link>https://news.google.com/rss/articles/CBMia0FVX3lxTE93Zi1MNTg1VnlfQkpaNl9wb05WLXdGai1zMVIzaUtuRVNuUjVIWVdOTk4yTFVNb3dXTU4zNFE0NTlHX01Qc1dNQW40SzNHa0REYmZGZ0dJcTFGUERNb3V6bXg2S2x3b1RIVFdB?oc=5</link>
+<description>Gentle Mates 4–1 Team Vitality | Coupe de France Slash 2026 &amp;nbsp;&amp;nbsp; Sheep Esports</description>
+<guid isPermaLink="false">9e3f14e4bd0cfff555648e152fb735de236b0a2ace4aeabb1994ac1481fe229e</guid>
+<pubDate>Sat, 21 Nov 2026 08:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Esports Awards : Vitality et Gentle Mates récompensés : Sports - Orange - Sports - Orange</title>
+<link>https://news.google.com/rss/articles/CBMiywFBVV95cUxPMHFicGlRbW5SdWlyQXRiMG0wTnl6NmZfc2JFWW5QS0hnUUJzUnBaMzBIaUEwWTFGV0dKR3I5LTJzN2JaZUpWNzNWeUJEak9OcTl1cFJIb0tqM0MxWWhrREQ4Z2JvNVYxaVoxMnk1UGtzZmpjemFMWWtscVZ2NWwtejZ1MGxPWXpiQm12cFp3dWxPcmNtRW5mdFBNUW5IT3JCdGxOdGZwcjczdkg2NENXWEZvTG1pMHNOQmRlQUlFQWZEdVNxcm84MXo1QdIBygFBVV95cUxPS1hGNi1GbTc0Um9uaDgwWjFhUnRwcWVlUnhrR1p1dDhZOTRETjlwbjlfX2k1eHNyZGFrY2xpN0lPaVo2ZEFldU01Q2o3dWVUam5IYmRFcmdwVG92eDhhRDRUX1ZPbS02eUhxNC1HN01uMDhHQmxyY2I4aG0yZ1l6ckl3YldycEFvdjl0VGFlLS1aOEJRb1hxcVhkRkdhXzAyN1RjelRWV3lNbFRzZ1JRMmR4Z3hfMXlBWXppb1hHaEFFZWozc1YzV1N3?oc=5</link>
+<description>Esports Awards : Vitality et Gentle Mates récompensés : Sports - Orange &amp;nbsp;&amp;nbsp; Sports - Orange</description>
+<guid isPermaLink="false">4b4722117b38bb5d56421e8fb95bc23d93fa1588b50df1430a6acf92c6cace46</guid>
+<pubDate>Wed, 18 Nov 2026 08:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Esports Awards 2026 : Vitality, ZywOo et Gentle Mates à l’honneur - E.SPORT.FR</title>
+<link>https://news.google.com/rss/articles/CBMingFBVV95cUxPaEdTendMRzRqd05sbDBTR2E4aWZDZGhhR1ZDMmpzS01RWW5Oa3ZXTGlUOFFkdVE2NDNZdWZfVW5wNmdWeWxPYkZuVDVtbTlwVDdSNkhlel84TnJmUmp6SVRKOG1xZXFfR293dnMyVmkzRXg0ZjRYNHRzSHhSTkFKZUUwYU5DRFFkN2k5Y0dMSmo3Rnd6bzd1cDk5ekcyUQ?oc=5</link>
+<description>Esports Awards 2026 : Vitality, ZywOo et Gentle Mates à l’honneur &amp;nbsp;&amp;nbsp; E.SPORT.FR</description>
+<guid isPermaLink="false">dfae9ca294868a180ac2fc9aa3d7e71582a121c221a560e09928c93ca7f13189</guid>
+<pubDate>Wed, 18 Nov 2026 08:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Vitality, Karmine Corp, Gentle Mates : &quot;Le monde de l&apos;esport devrait prendre exemple sur les Français&quot; - E.SPORT.FR</title>
+<link>https://news.google.com/rss/articles/CBMiywFBVV95cUxQbHdITGNHY0gwWE8yRWl4NXpMb0tac2xKRmRPYXgzaXNIT1VBWFlEVXloNkN6TTZqT2JWaTNzc1Z3T3FsVzBmbFdiYTJYNzRfbGo2NEdyWTBvNDgyaDBkMmk4NzFHbHR4TzFiMTI0ZmFXSEtjd1p5Yko4ZnFacm0tVEcwRTM3a0s5WWRNM05UeVIxNUF0RXAwazhvbjBFVjZJZjhFVUpsYU5JMlVpM2U0S1k1aVVQSEZ5OWRBVzZ2cFVyMGF2UUZBN3dXQQ?oc=5</link>
+<description>Vitality, Karmine Corp, Gentle Mates : &quot;Le monde de l&apos;esport devrait prendre exemple sur les Français&quot; &amp;nbsp;&amp;nbsp; E.SPORT.FR</description>
+<guid isPermaLink="false">179b1f4b9171839e850fe80fdcbab7b819eef43b5360b09deca86c7a4495dd0e</guid>
+<pubDate>Tue, 17 Nov 2026 08:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Gentle Mates 4–1 Geekay Esports | Coupe de France Slash 2026 - Sheep Esports</title>
+<link>https://news.google.com/rss/articles/CBMia0FVX3lxTFBPMXZLZ2wyMG9pUFNONlV4X3NBUnZRMEVhSmtwX2M0bjRoamdqdTRuSm9LZ1NsWFUzZXdEdEtaSTBDeUVVbFFWcUtVS0lSZjVPc2FNUmM5Q1dmUWJPZnUwRE0xYjRUVDB5SkxF?oc=5</link>
+<description>Gentle Mates 4–1 Geekay Esports | Coupe de France Slash 2026 &amp;nbsp;&amp;nbsp; Sheep Esports</description>
+<guid isPermaLink="false">ca6a4a2476bedba7608133faf982874b15c8b8e929d14ceaa36b6f51afe922b1</guid>
+<pubDate>Thu, 12 Nov 2026 07:13:42 +0000</pubDate>
+</item>
+</channel>
 </rss>
