@@ -33,7 +33,7 @@ CATEGORIES = {
         ],
     },
     "transferts": {
-        "title": "M8 - Transferts',
+        "title": "M8 - Transferts",
         "file": "feed-transferts.xml",
         "queries": [
             '"Gentle Mates" transfert joueur',
