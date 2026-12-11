@@ -269,12 +269,23 @@ def build_calendar_item():
     api_events = fetch_pandascore_events(week_start, week_end)
     # PandaScore complète les flux ICS avec les horaires/résultats mis à jour
     # et les adversaires qui se remplissent après les matchs précédents.
-    known = {(e['start'].isoformat(), e['game'], e['summary']) for e in events}
     for event in api_events:
-        signature = (event['start'].isoformat(), event['game'], event['summary'])
-        if signature not in known:
-            events.append(event)
-            known.add(signature)
+        # PandaScore devient prioritaire pour un même jeu et une même journée :
+        # ses heures et ses adversaires sont souvent plus précis que les ICS.
+        same_day_game = [
+            existing for existing in events
+            if existing["start"].date() == event["start"].date()
+            and existing["game"].casefold().split(":")[0]
+                == event["game"].casefold().split(":")[0]
+        ]
+        if same_day_game:
+            # Ne remplacer que les lignes qui semblent concerner Gentle Mates.
+            gm_words = ("m8", "gentle mates", "paris")
+            for existing in same_day_game:
+                summary = existing["summary"].casefold()
+                if any(word in summary for word in gm_words):
+                    events.remove(existing)
+        events.append(event)
     # Afficher toute la semaine, y compris les matchs déjà joués :
     # cela évite de faire disparaître les rencontres du jour après leur heure.
     weekly_events = [
@@ -311,7 +322,7 @@ def build_calendar_item():
 
     lines.extend([
         "",
-        "Disciplines suivies : COD, CS2, Rocket League, VALORANT, VALORANT GC.",
+        "Sources : PandaScore (matchs et résultats selon couverture) + calendriers ICS COD, CS2, Rocket League, VALORANT et VALORANT GC.",
         "Horaires : heure de Paris.",
     ])
 
