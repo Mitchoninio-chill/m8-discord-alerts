@@ -765,10 +765,33 @@ def create_rss(items, title, description):
 # CALENDRIER HEBDOMADAIRE DES MATCHS
 # ============================================================
 
-MATCH_CALENDAR_ICS = (
-    "https://lmavqchwevcvvneblqld.supabase.co/functions/v1/"
-    "calendrier/equipe/gentle-mates.ics"
-)
+# Flux ICS publics actualisés par le projet esport_ics.
+# La couverture actuellement vérifiée comprend COD, CS2, Rocket League,
+# VALORANT et VALORANT Game Changers. Les autres équipes ne sont pas
+# considérées comme couvertes tant qu'une source fiable n'est pas validée.
+CALENDAR_FEEDS = {
+    "Call of Duty": (
+        "https://raw.githubusercontent.com/snutij/esport_ics/main/"
+        "ics/call_of_duty_mw/paris-gentle-mates.ics"
+    ),
+    "Counter-Strike 2": (
+        "https://raw.githubusercontent.com/snutij/esport_ics/main/"
+        "ics/counter_strike/gentle-mates.ics"
+    ),
+    "Rocket League": (
+        "https://raw.githubusercontent.com/snutij/esport_ics/main/"
+        "ics/rocket_league/gentle-mates.ics"
+    ),
+    "VALORANT": (
+        "https://raw.githubusercontent.com/snutij/esport_ics/main/"
+        "ics/valorant/gentle-mates.ics"
+    ),
+    "VALORANT Game Changers": (
+        "https://raw.githubusercontent.com/snutij/esport_ics/main/"
+        "ics/valorant/gentle-mates-gc.ics"
+    ),
+}
+CALENDAR_FEED_HOME = "https://github.com/snutij/esport_ics"
 PARIS_TZ = ZoneInfo("Europe/Paris")
 FRENCH_DAYS = [
     "LUNDI", "MARDI", "MERCREDI", "JEUDI",
@@ -798,8 +821,10 @@ def parse_ics_datetime(property_line):
     value = value.strip()
     tzid = params.get("TZID", "Europe/Paris")
 
-    if re.fullmatch(r"\d{8}", value):
-        parsed = datetime.strptime(value, "%Y%m%d").replace(tzinfo=ZoneInfo(tzid))
+    if re.fullmatch(r"\\d{8}", value):
+        parsed = datetime.strptime(value, "%Y%m%d").replace(
+            tzinfo=ZoneInfo(tzid)
+        )
     else:
         utc_value = value.endswith("Z")
         value = value.rstrip("Z")
@@ -812,18 +837,11 @@ def parse_ics_datetime(property_line):
     return parsed.astimezone(PARIS_TZ)
 
 
-def fetch_match_calendar():
-    request = urllib.request.Request(
-        MATCH_CALENDAR_ICS,
-        headers={"User-Agent": "Mozilla/5.0 GentleMatesCalendar/1.0"},
-    )
-    with urllib.request.urlopen(request, timeout=25) as response:
-        raw = response.read().decode("utf-8-sig")
-
-    raw_lines = raw.replace("\r\n", "\n").replace("\r", "\n").split("\n")
+def parse_ics_events(raw, game):
+    raw_lines = raw.replace("\\r\\n", "\\n").replace("\\r", "\\n").split("\\n")
     lines = []
     for line in raw_lines:
-        if line.startswith((" ", "\t")) and lines:
+        if line.startswith((" ", "\\t")) and lines:
             lines[-1] += line[1:]
         else:
             lines.append(line)
@@ -835,14 +853,46 @@ def fetch_match_calendar():
             current = {}
         elif line == "END:VEVENT" and current is not None:
             if current.get("start") and current.get("summary"):
+                current["game"] = game
                 events.append(current)
             current = None
         elif current is not None and ":" in line:
             prop_name = line.split(":", 1)[0].split(";", 1)[0].upper()
+            value = line.split(":", 1)[1]
             if prop_name == "DTSTART":
                 current["start"] = parse_ics_datetime(line)
-            elif prop_name in ("SUMMARY", "DESCRIPTION", "LOCATION", "URL"):
-                current[prop_name.lower()] = unescape_ics(line.split(":", 1)[1])
+            elif prop_name in ("SUMMARY", "DESCRIPTION"):
+                current[prop_name.lower()] = unescape_ics(value)
+
+    return events
+
+
+def fetch_match_calendars():
+    events = []
+    successful_sources = 0
+    errors = []
+
+    for game, url in CALENDAR_FEEDS.items():
+        try:
+            request = urllib.request.Request(
+                url,
+                headers={"User-Agent": "Mozilla/5.0 GentleMatesCalendar/2.0"},
+            )
+            with urllib.request.urlopen(request, timeout=25) as response:
+                raw = response.read().decode("utf-8-sig")
+
+            source_events = parse_ics_events(raw, game)
+            events.extend(source_events)
+            successful_sources += 1
+            print(f"[Calendrier] {game}: {len(source_events)} événements lus")
+        except Exception as error:
+            errors.append(f"{game}: {error}")
+            print(f"[Calendrier] Source indisponible ({game}) : {error}")
+
+    if successful_sources == 0:
+        raise RuntimeError(
+            "Aucune source de calendrier n'a répondu : " + " | ".join(errors)
+        )
 
     return events
 
@@ -852,8 +902,7 @@ def build_weekly_calendar_item():
     now_paris = now_utc.astimezone(PARIS_TZ)
     monday = (now_paris - timedelta(days=now_paris.weekday())).date()
 
-    # Le nouveau planning hebdomadaire est émis le lundi à partir de 08 h.
-    # Avant 08 h, on conserve le planning de la semaine précédente.
+    # Le calendrier de la nouvelle semaine est publié le lundi à partir de 08 h.
     if now_paris.weekday() == 0 and now_paris.hour < 8:
         monday -= timedelta(days=7)
 
@@ -863,7 +912,7 @@ def build_weekly_calendar_item():
         sunday + timedelta(days=1), datetime.min.time(), PARIS_TZ
     )
 
-    events = fetch_match_calendar()
+    events = fetch_match_calendars()
     weekly_events = [
         event for event in events
         if week_start <= event["start"] < week_end
@@ -886,50 +935,44 @@ def build_weekly_calendar_item():
         lines.append(f"**{day_name} {day_date.strftime('%d/%m')}**")
 
         if not day_events:
-            lines.append("Aucun match programmé.")
+            lines.append("Aucun match publié dans les calendriers suivis.")
         else:
             for event in day_events:
                 lines.append(
                     f"• **{event['start'].strftime('%H:%M')}** — "
-                    f"{event['summary']}"
+                    f"**{event['game']}** : {event['summary']}"
                 )
-                if event.get("description"):
-                    detail = event["description"].replace("\\n", " ").strip()
-                    if detail:
-                        lines.append(f"  {detail[:350]}")
-                if event.get("location"):
-                    lines.append(f"  Lieu : {event['location']}")
-                if event.get("url"):
-                    lines.append(f"  [Voir le match]({event['url']})")
+                competition = (event.get("description") or "").split("\\n", 1)[0].strip()
+                if competition:
+                    lines.append(f"  Compétition : {competition[:180]}")
 
         lines.append("")
 
     if not weekly_events:
         lines.extend([
-            "**Aucun match n'est actuellement annoncé cette semaine.**",
-            "Le calendrier sera actualisé si de nouvelles rencontres sont publiées.",
+            "**Aucun match n'est actuellement annoncé cette semaine "
+            "dans les calendriers suivis.**",
             "",
         ])
 
     lines.extend([
-        "Horaires affichés en heure de Paris.",
-        f"Source calendrier : [eSportly — Gentle Mates]({MATCH_CALENDAR_ICS})",
+        "**Couverture actuelle :** Call of Duty, Counter-Strike 2, "
+        "Rocket League, VALORANT et VALORANT Game Changers.",
+        "**Horaires :** heure de Paris.",
         "",
         "━━━━━━━━━━━━━━━━━━━━━━━━━━",
     ])
 
-    description = "\n".join(lines)
-    content_key = "|".join(
-        f"{event['start'].isoformat()}:{event['summary']}"
-        for event in weekly_events
-    )
+    description = "\\n".join(lines)
+    # Un identifiant stable par semaine évite les doublons à chaque exécution
+    # du workflow ; MEE6 reçoit une seule entrée hebdomadaire.
     guid = hashlib.sha256(
-        f"gentle-mates-weekly-calendar-v1:{monday}:{content_key}".encode("utf-8")
+        f"gentle-mates-weekly-calendar-v2:{monday}".encode("utf-8")
     ).hexdigest()
 
     return {
         "title": f"📅 Gentle Mates — Calendrier du {monday.strftime('%d/%m/%Y')}",
-        "link": MATCH_CALENDAR_ICS,
+        "link": CALENDAR_FEED_HOME,
         "description": description,
         "published": now_utc,
         "guid": guid,
