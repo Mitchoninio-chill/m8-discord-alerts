@@ -1052,8 +1052,9 @@ def main():
         write_file(FEED_FILES["calendrier"], calendar_rss)
         print(f"Calendrier hebdomadaire enregistré dans {FEED_FILES['calendrier']}")
     except Exception as error:
-        print(f"ERREUR calendrier hebdomadaire : {error}")
-        raise
+        # A calendar-source outage must never block the three existing RSS feeds.
+        print(f"AVERTISSEMENT calendrier indisponible : {error}")
+        print("Les flux actualités, matchs et transferts restent publiables.")
 
     print("\n====================================")
     print("   GENERATION TERMINEE")
