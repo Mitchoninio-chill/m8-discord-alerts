@@ -38,5 +38,6 @@ jobs:
           git add feed-*.xml
           git diff --cached --quiet || (
             git commit -m "Update Gentle Mates RSS feeds" &&
+            git pull --rebase origin main &&
             git push
           )
