@@ -1,10 +1,12 @@
-
 name: Update Gentle Mates RSS
 
 on:
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/update.yml"
 
 permissions:
   contents: write
