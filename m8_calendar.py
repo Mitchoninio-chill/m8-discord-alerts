@@ -282,7 +282,7 @@ def build_calendar_item():
             # Ne remplacer que les lignes qui semblent concerner Gentle Mates.
             for existing in same_day_game:
                 summary = existing["summary"].casefold()
-                if re.search(r"\\b(m8|par|paris|gentle mates)\\b", summary):
+                if re.search(r"\b(m8|par|paris|gentle mates)\b", summary):
                     events.remove(existing)
         events.append(event)
     # Afficher toute la semaine, y compris les matchs déjà joués :
