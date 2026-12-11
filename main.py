@@ -821,7 +821,7 @@ def parse_ics_datetime(property_line):
     value = value.strip()
     tzid = params.get("TZID", "Europe/Paris")
 
-    if re.fullmatch(r"\\d{8}", value):
+    if re.fullmatch(r"\d{8}", value):
         parsed = datetime.strptime(value, "%Y%m%d").replace(
             tzinfo=ZoneInfo(tzid)
         )
@@ -838,10 +838,10 @@ def parse_ics_datetime(property_line):
 
 
 def parse_ics_events(raw, game):
-    raw_lines = raw.replace("\\r\\n", "\\n").replace("\\r", "\\n").split("\\n")
+    raw_lines = raw.replace("\r\n", "\n").replace("\r", "\n").split("\n")
     lines = []
     for line in raw_lines:
-        if line.startswith((" ", "\\t")) and lines:
+        if line.startswith((" ", "\t")) and lines:
             lines[-1] += line[1:]
         else:
             lines.append(line)
@@ -942,7 +942,7 @@ def build_weekly_calendar_item():
                     f"• **{event['start'].strftime('%H:%M')}** — "
                     f"**{event['game']}** : {event['summary']}"
                 )
-                competition = (event.get("description") or "").split("\\n", 1)[0].strip()
+                competition = (event.get("description") or "").split("\n", 1)[0].strip()
                 if competition:
                     lines.append(f"  Compétition : {competition[:180]}")
 
@@ -963,7 +963,7 @@ def build_weekly_calendar_item():
         "━━━━━━━━━━━━━━━━━━━━━━━━━━",
     ])
 
-    description = "\\n".join(lines)
+    description = "\n".join(lines)
     # Un identifiant stable par semaine évite les doublons à chaque exécution
     # du workflow ; MEE6 reçoit une seule entrée hebdomadaire.
     guid = hashlib.sha256(
