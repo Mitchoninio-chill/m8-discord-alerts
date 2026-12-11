@@ -2,9 +2,11 @@
 import hashlib
 import html
 import re
+import time
 import unicodedata
 import urllib.parse
 import urllib.request
+import urllib.error
 import xml.etree.ElementTree as ET
 
 from datetime import datetime, timedelta, timezone
@@ -18,7 +20,6 @@ import feedparser
 # ============================================================
 
 GOOGLE_NEWS_URL = "https://news.google.com/rss/search"
-
 MAX_ARTICLES_PER_FEED = 30
 
 MAX_AGE_DAYS = {
@@ -27,6 +28,10 @@ MAX_AGE_DAYS = {
     "transferts": 45,
 }
 
+# Pause entre les recherches pour limiter les erreurs HTTP 429.
+DELAY_BETWEEN_QUERIES = 1.2
+MAX_RETRIES = 3
+
 EXCLUDED_WORDS = [
     "boutique", "shop", "store", "merch", "merchandising",
     "bonnet", "hoodie", "sweat", "t-shirt", "tshirt",
@@ -34,6 +39,13 @@ EXCLUDED_WORDS = [
     "soldes", "promo", "promotion", "vetement",
     "accessoire mode", "original edition",
     "carte cadeau", "gift card", "livraison",
+]
+
+BETTING_WORDS = [
+    "betting", "betting tips", "prediction", "predictions",
+    "prédiction", "prédictions", "pronostic", "pronostics",
+    "odds", "paris sportif", "paris sports",
+    "prediction market", "wager", "bookmaker",
 ]
 
 GAME_KEYWORDS = [
@@ -45,48 +57,41 @@ GAME_KEYWORDS = [
     "r6 siege", "esport", "esports",
 ]
 
-ESPORT_NEWS_KEYWORDS = [
-    "annonce", "annonce", "announcement", "announces",
-    "equipe", "team", "roster", "joueur", "player",
-    "tournoi", "tournament", "competition",
-    "championnat", "championship", "major", "minor",
-    "finale", "final", "champion", "champions",
-    "recrutement", "recrute", "transfert",
-    "esport", "esports",
+NEWS_KEYWORDS = [
+    "interview", "entretien", "explique", "explains",
+    "why", "pourquoi", "chose", "chooses", "choisi",
+    "reveals", "revele", "révèle", "annonce",
+    "announcement", "partnership", "partenariat",
+    "official", "officiel", "actualite", "actualité",
+    "news", "esport", "esports", "tournament",
+    "tournoi", "competition", "compétition",
+    "championship", "championnat",
 ]
 
 MATCH_KEYWORDS = [
-    "match", "matches", "contre", "versus",
-    "vs", "score", "resultat", "results",
-    "victoire", "defaite", "won", "lost",
-    "defeats", "beats", "beat",
-    "affronte", "face a",
+    "match", "matches", "contre", "versus", " vs ",
+    "score", "resultat", "résultat", "results",
+    "victoire", "défaite", "defaite", "won", "lost",
+    "defeats", "beats", "beat", "affronte",
+    "affrontera", "face a", "face à",
+    "fixture", "fixtures", "schedule", "calendrier",
+    "upcoming match",
 ]
 
-TRANSFER_ACTIONS = [
-    "rejoint gentle mates",
-    "rejoignent gentle mates",
-    "joins gentle mates",
-    "joined gentle mates",
-    "signs with gentle mates",
-    "signed with gentle mates",
-    "signe chez gentle mates",
-    "signe avec gentle mates",
-    "quitte gentle mates",
-    "quittent gentle mates",
-    "leaves gentle mates",
-    "left gentle mates",
-    "depart de gentle mates",
-    "departure from gentle mates",
-    "leaves m8",
-    "joined m8",
-    "rejoint m8",
-    "quitte m8",
-    "gentle mates recrute",
-    "gentle mates annonce l'arrivee",
-    "gentle mates annonce le recrutement",
-    "gentle mates signs",
-    "gentle mates sign",
+TRANSFER_KEYWORDS = [
+    "recrute", "recrutement", "recruited",
+    "signing", "signs", "signed", "sign",
+    "joins", "joined", "join",
+    "rejoint", "rejoignent", "signe chez", "signe avec",
+    "quitte", "quittent", "leaves", "left", "departure",
+    "depart", "départ", "transfert", "transfer",
+    "nouveau capitaine", "nouvelle capitaine",
+    "new captain", "captain",
+    "nouvel entraîneur", "nouveau coach",
+    "new coach", "head coach",
+    "roster change", "roster update", "new roster",
+    "annonce l'arrivee", "annonce le recrutement",
+    "announces roster", "roster announcement",
 ]
 
 CATEGORIES = {
@@ -94,46 +99,27 @@ CATEGORIES = {
         "title": "M8 - Actualités",
         "file": "feed-actualites.xml",
         "queries": [
-            '"Gentle Mates" esport actualité',
-            '"Gentle Mates" esports news',
-            '"Gentle Mates" annonce équipe',
-            '"Gentle Mates" roster announcement',
-            '"Gentle Mates" Valorant Rocket League',
-            '"Gentle Mates" Call of Duty Fortnite',
-            '"Gentle Mates" Counter Strike TFT',
-            '"Gentle Mates" Age of Empires',
-            '"Gentle Mates" Rainbow Six Siege',
+            '"Gentle Mates" esports interview OR annonce OR actualité',
+            '"Gentle Mates" Valorant OR Rocket League OR Call of Duty',
+            '"M8" Gentle Mates esports news',
         ],
     },
-
     "matchs": {
         "title": "M8 - Matchs et résultats",
         "file": "feed-matchs.xml",
         "queries": [
-            '"Gentle Mates" match score',
-            '"Gentle Mates" vs résultat',
-            '"Gentle Mates" vs results',
-            '"Gentle Mates" calendrier match',
-            '"Gentle Mates" upcoming match',
-            '"Gentle Mates" Call of Duty match',
-            '"Gentle Mates" Rocket League match',
-            '"Gentle Mates" Valorant match',
-            '"Gentle Mates" Counter Strike match',
+            '"Gentle Mates" match OR vs OR contre OR calendrier',
+            '"Gentle Mates" fixtures OR schedule OR results OR score',
+            '"Gentle Mates" Call of Duty OR Valorant OR Rocket League match',
         ],
     },
-
     "transferts": {
         "title": "M8 - Transferts",
         "file": "feed-transferts.xml",
         "queries": [
-            '"Gentle Mates" transfert joueur',
-            '"Gentle Mates" recrutement joueur',
-            '"Gentle Mates" rejoint quitte',
-            '"Gentle Mates" signs player',
-            '"Gentle Mates" joins leaves roster',
-            '"Gentle Mates" roster change',
-            '"Gentle Mates" official signing',
-            '"Gentle Mates" departure player',
+            '"Gentle Mates" recrute OR recrutement OR transfert OR signe',
+            '"Gentle Mates" joins OR signs OR transfer OR roster',
+            '"Gentle Mates" nouveau capitaine OR coach OR quitte OR départ',
         ],
     },
 }
@@ -152,13 +138,11 @@ def clean_text(value):
 
 def normalize(value):
     value = clean_text(value).lower()
-
     value = unicodedata.normalize("NFKD", value)
     value = "".join(
         char for char in value
         if not unicodedata.combining(char)
     )
-
     return value
 
 
@@ -166,8 +150,12 @@ def contains_keyword(text, keywords):
     return any(keyword in text for keyword in keywords)
 
 
+def mentions_gentle_mates(title):
+    return "gentle mates" in title or re.search(r"\bm8\b", title) is not None
+
+
 # ============================================================
-# VERIFICATION DE LA DATE
+# DATES ET ANCIENNETE DES ARTICLES
 # ============================================================
 
 def get_published_date(entry):
@@ -177,10 +165,7 @@ def get_published_date(entry):
         return None
 
     try:
-        return datetime(
-            *published[:6],
-            tzinfo=timezone.utc
-        )
+        return datetime(*published[:6], tzinfo=timezone.utc)
     except (TypeError, ValueError):
         return None
 
@@ -193,74 +178,64 @@ def is_recent(article, category):
 
     now = datetime.now(timezone.utc)
 
-    # Refuse les dates anormalement situées dans le futur.
     if published > now + timedelta(days=1):
         return False
 
-    max_age = timedelta(
-        days=MAX_AGE_DAYS[category]
-    )
-
+    max_age = timedelta(days=MAX_AGE_DAYS[category])
     return now - published <= max_age
 
 
 # ============================================================
-# FILTRAGE DES ARTICLES
+# DETECTION DES CATEGORIES
 # ============================================================
+
+def is_transfer(title):
+    return contains_keyword(title, TRANSFER_KEYWORDS)
+
+
+def is_match(title):
+    if contains_keyword(title, BETTING_WORDS):
+        return False
+
+    has_match_word = contains_keyword(title, MATCH_KEYWORDS)
+
+    has_score = bool(
+        re.search(r"\b\d{1,2}\s*[-:]\s*\d{1,2}\b", title)
+    )
+
+    return has_match_word or has_score
+
 
 def is_relevant(article, category):
     title = normalize(article["title"])
     summary = normalize(article["summary"])
-
     combined = title + " " + summary
 
-    # Le nom Gentle Mates doit être dans le titre.
-    if "gentle mates" not in title and "m8" not in title:
+    # Le nom du club doit être présent dans le titre.
+    if not mentions_gentle_mates(title):
         return False
 
     # Exclusion des articles commerciaux.
     if contains_keyword(combined, EXCLUDED_WORDS):
         return False
 
-    # ACTUALITES
-    if category == "actualites":
-
-        has_game = contains_keyword(
-            title, GAME_KEYWORDS
-        )
-
-        has_esport_topic = contains_keyword(
-            title, ESPORT_NEWS_KEYWORDS
-        )
-
-        return has_game and has_esport_topic
-
-    # MATCHS ET RESULTATS
-    if category == "matchs":
-
-        has_match_word = contains_keyword(
-            title, MATCH_KEYWORDS
-        )
-
-        # Recherche également un score du type 2-1, 3:0 ou 4-2.
-        has_score = bool(
-            re.search(
-                r"\b\d{1,2}\s*[-:]\s*\d{1,2}\b",
-                title
-            )
-        )
-
-        # Un simple tournoi ou une compétition ne suffit plus.
-        return has_match_word or has_score
-
-    # TRANSFERTS
+    # TRANSFERTS : priorité aux recrutements et changements de roster.
     if category == "transferts":
+        return is_transfer(title)
 
-        # Il faut une action claire concernant Gentle Mates.
-        # Les articles parlant seulement d'anciens joueurs sont exclus.
-        return contains_keyword(
-            title, TRANSFER_ACTIONS
-        )
+    # MATCHS : exclusion des pronostics et contenus de paris.
+    if category == "matchs":
+        return is_match(title)
+
+    # ACTUALITES : on évite les doublons des deux autres flux.
+    if category == "actualites":
+        if is_transfer(title) or is_match(title):
+            return False
+
+        has_game = contains_keyword(title, GAME_KEYWORDS)
+        has_news_topic = contains_keyword(title, NEWS_KEYWORDS)
+
+        return has_game or has_news_topic
 
     return False
 
@@ -277,42 +252,53 @@ def fetch_query(query, language):
         "ceid": "FR:fr" if language == "fr" else "US:en",
     }
 
-    url = (
-        GOOGLE_NEWS_URL
-        + "?"
-        + urllib.parse.urlencode(params)
-    )
+    url = GOOGLE_NEWS_URL + "?" + urllib.parse.urlencode(params)
 
     request = urllib.request.Request(
         url,
         headers={
             "User-Agent": (
                 "Mozilla/5.0 "
-                "(compatible; GentleMatesRSS/2.0)"
+                "(compatible; GentleMatesRSS/3.0)"
             )
         },
     )
 
-    try:
-        with urllib.request.urlopen(
-            request, timeout=25
-        ) as response:
-            content = response.read()
+    for attempt in range(MAX_RETRIES):
+        try:
+            with urllib.request.urlopen(request, timeout=25) as response:
+                content = response.read()
 
-        parsed = feedparser.parse(content)
+            parsed = feedparser.parse(content)
 
-        if parsed.bozo:
-            print(
-                f"Avertissement RSS : {query}"
-            )
+            if parsed.bozo:
+                print(f"Avertissement RSS : {query}")
 
-        return parsed.entries
+            return parsed.entries
 
-    except Exception as error:
-        print(
-            f"Erreur de recherche : {query} - {error}"
-        )
-        return []
+        except urllib.error.HTTPError as error:
+            if error.code == 429 or error.code >= 500:
+                wait_time = 5 * (attempt + 1)
+                print(
+                    f"Google News limite la recherche "
+                    f"(HTTP {error.code}). Nouvelle tentative "
+                    f"dans {wait_time} secondes."
+                )
+                time.sleep(wait_time)
+                continue
+
+            print(f"Erreur HTTP {error.code} : {query}")
+            return []
+
+        except Exception as error:
+            print(f"Erreur de recherche : {query} - {error}")
+            if attempt < MAX_RETRIES - 1:
+                time.sleep(3)
+            else:
+                return []
+
+    print(f"Recherche abandonnée après plusieurs tentatives : {query}")
+    return []
 
 
 # ============================================================
@@ -323,38 +309,22 @@ def collect_articles(category, config):
     articles = {}
 
     for language in ["fr", "en"]:
-
         for query in config["queries"]:
+            print(f"Recherche {category} ({language}) : {query}")
 
-            print(
-                f"Recherche {category} "
-                f"({language}) : {query}"
-            )
-
-            entries = fetch_query(
-                query, language
-            )
+            entries = fetch_query(query, language)
 
             for entry in entries:
-
-                title = clean_text(
-                    entry.get("title", "")
-                )
-
+                title = clean_text(entry.get("title", ""))
                 link = entry.get("link", "")
-
-                summary = clean_text(
-                    entry.get("summary", "")
-                )
+                summary = clean_text(entry.get("summary", ""))
 
                 if not title or not link:
                     continue
 
-                published_at = get_published_date(
-                    entry
-                )
+                published_at = get_published_date(entry)
 
-                # Pas de date fiable = pas de publication.
+                # Sans date fiable, l'article n'est pas publié.
                 if not published_at:
                     continue
 
@@ -364,21 +334,16 @@ def collect_articles(category, config):
                     "summary": summary,
                     "source": clean_text(
                         entry.get("source", {}).get(
-                            "title",
-                            "Google Actualités"
+                            "title", "Google Actualités"
                         )
                     ),
                     "published": published_at,
                 }
 
-                if not is_recent(
-                    article, category
-                ):
+                if not is_recent(article, category):
                     continue
 
-                if not is_relevant(
-                    article, category
-                ):
+                if not is_relevant(article, category):
                     continue
 
                 identifier = hashlib.sha256(
@@ -386,8 +351,10 @@ def collect_articles(category, config):
                 ).hexdigest()
 
                 article["id"] = identifier
-
                 articles[identifier] = article
+
+            # Petite pause pour éviter de surcharger Google News.
+            time.sleep(DELAY_BETWEEN_QUERIES)
 
     results = sorted(
         articles.values(),
@@ -403,83 +370,50 @@ def collect_articles(category, config):
 # ============================================================
 
 def create_feed(config, articles):
+    rss = ET.Element("rss", version="2.0")
+    channel = ET.SubElement(rss, "channel")
 
-    rss = ET.Element(
-        "rss", version="2.0"
+    ET.SubElement(channel, "title").text = config["title"]
+    ET.SubElement(channel, "link").text = (
+        "https://www.gentlemates.fr/esports"
     )
-
-    channel = ET.SubElement(
-        rss, "channel"
-    )
-
-    ET.SubElement(
-        channel, "title"
-    ).text = config["title"]
-
-    ET.SubElement(
-        channel, "link"
-    ).text = "https://www.gentlemates.fr/esports"
-
-    ET.SubElement(
-        channel, "description"
-    ).text = (
+    ET.SubElement(channel, "description").text = (
         "Flux automatique Gentle Mates - "
         "Actualités esport, matchs et transferts."
     )
 
     for article in articles:
+        item = ET.SubElement(channel, "item")
 
-        item = ET.SubElement(
-            channel, "item"
-        )
-
-        ET.SubElement(
-            item, "title"
-        ).text = article["title"]
+        ET.SubElement(item, "title").text = article["title"]
+        ET.SubElement(item, "link").text = article["link"]
 
         ET.SubElement(
-            item, "link"
-        ).text = article["link"]
-
-        ET.SubElement(
-            item,
-            "guid",
-            isPermaLink="false"
+            item, "guid", isPermaLink="false"
         ).text = article["id"]
 
         description = (
             f"{article['summary']}<br/><br/>"
             f"Source : {article['source']}<br/>"
-            f"<a href=\""
-            f"{html.escape(article['link'], quote=True)}"
-            f"\">Lire l'article</a><br/><br/>"
+            f"<a href=\"{html.escape(article['link'], quote=True)}\">"
+            f"Lire l'article</a><br/><br/>"
             "Suivi automatique : Gentle Mates"
         )
 
-        ET.SubElement(
-            item, "description"
-        ).text = description
+        ET.SubElement(item, "description").text = description
 
-        ET.SubElement(
-            item, "pubDate"
-        ).text = format_datetime(
+        ET.SubElement(item, "pubDate").text = format_datetime(
             article["published"]
         )
 
     tree = ET.ElementTree(rss)
+    ET.indent(tree, space="  ")
 
-    ET.indent(
-        tree, space="  "
-    )
-
-    with open(
-        config["file"], "wb"
-    ) as file:
-
+    with open(config["file"], "wb") as file:
         tree.write(
             file,
             encoding="utf-8",
-            xml_declaration=True
+            xml_declaration=True,
         )
 
     print(
@@ -493,25 +427,16 @@ def create_feed(config, articles):
 # ============================================================
 
 def main():
-
     print("====================================")
     print("       GENTLE MATES RSS BOT")
     print("====================================")
 
     for category, config in CATEGORIES.items():
-
         print()
-        print(
-            f"Traitement : {config['title']}"
-        )
+        print(f"Traitement : {config['title']}")
 
-        articles = collect_articles(
-            category, config
-        )
-
-        create_feed(
-            config, articles
-        )
+        articles = collect_articles(category, config)
+        create_feed(config, articles)
 
     print()
     print("====================================")
