@@ -205,7 +205,7 @@ def build_calendar_item():
     # ligne dans les rendus Markdown d'embed Discord.
     description = "  \n".join(lines)
     guid = hashlib.sha256(
-        f"gentle-mates-weekly-calendar-v2:{monday}".encode("utf-8")
+        f"gentle-mates-weekly-calendar-v3:{monday}".encode("utf-8")
     ).hexdigest()
 
     return {
