@@ -203,7 +203,7 @@ def build_calendar_item():
 
     # Deux espaces avant chaque retour forcent l'affichage sur une nouvelle
     # ligne dans les rendus Markdown d'embed Discord.
-    description = "  \\n".join(lines)
+    description = "  \n".join(lines)
     guid = hashlib.sha256(
         f"gentle-mates-weekly-calendar-v2:{monday}".encode("utf-8")
     ).hexdigest()
