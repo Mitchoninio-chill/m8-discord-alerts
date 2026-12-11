@@ -485,8 +485,12 @@ def fetch_feed(query, lang, country):
 _TRANSLATION_CACHE = {}
 
 
+class TranslationError(Exception):
+    """La traduction française obligatoire n'a pas pu être obtenue."""
+
+
 def translate_to_french(text):
-    """Traduit un titre ou un résumé en français, sans bloquer le flux si l'API échoue."""
+    """Traduit obligatoirement en français ; échoue après trois tentatives."""
     text = (text or "").strip()
 
     if not text:
@@ -495,37 +499,56 @@ def translate_to_french(text):
     if text in _TRANSLATION_CACHE:
         return _TRANSLATION_CACHE[text]
 
-    try:
-        query = urllib.parse.urlencode({
-            "client": "gtx",
-            "sl": "auto",
-            "tl": "fr",
-            "dt": "t",
-            "q": text[:4500],
-        })
-        url = "https://translate.googleapis.com/translate_a/single?" + query
-        request = urllib.request.Request(
-            url,
-            headers={"User-Agent": "Mozilla/5.0 GentleMatesRSS/1.0"}
-        )
+    query = urllib.parse.urlencode({
+        "client": "gtx",
+        "sl": "auto",
+        "tl": "fr",
+        "dt": "t",
+        "q": text[:4500],
+    })
+    url = "https://translate.googleapis.com/translate_a/single?" + query
+    last_error = None
 
-        with urllib.request.urlopen(request, timeout=15) as response:
-            payload = json.loads(response.read().decode("utf-8"))
+    for attempt in range(3):
+        try:
+            request = urllib.request.Request(
+                url,
+                headers={"User-Agent": "Mozilla/5.0 GentleMatesRSS/1.1"}
+            )
 
-        translated = "".join(
-            part[0]
-            for part in (payload[0] or [])
-            if part and part[0]
-        ).strip()
+            with urllib.request.urlopen(request, timeout=20) as response:
+                payload = json.loads(response.read().decode("utf-8"))
 
-        result = translated or text
+            translated = "".join(
+                part[0]
+                for part in (payload[0] or [])
+                if part and part[0]
+            ).strip()
 
-    except Exception as error:
-        print(f"Traduction indisponible : {error}")
-        result = text
+            source_language = str(payload[2]).lower() if len(payload) > 2 else ""
 
-    _TRANSLATION_CACHE[text] = result
-    return result
+            if not translated:
+                raise TranslationError("Le service n'a renvoyé aucune traduction.")
+
+            # Si le service identifie une langue autre que le français mais
+            # renvoie le texte anglais inchangé, on refuse de le publier.
+            if source_language not in ("fr", "fr-fr") and translated == text:
+                raise TranslationError("Le texte n'a pas été traduit en français.")
+
+            _TRANSLATION_CACHE[text] = translated
+            return translated
+
+        except Exception as error:
+            last_error = error
+            print(
+                f"Traduction FR échouée (essai {attempt + 1}/3) : {error}"
+            )
+            if attempt < 2:
+                time.sleep(2 * (attempt + 1))
+
+    raise TranslationError(
+        f"Traduction française obligatoire impossible : {last_error}"
+    )
 
 
 def detect_game(text):
@@ -599,10 +622,17 @@ def build_item(entry, category):
         entry.get("summary", "")
     )
 
-    # Traduire le titre et le résumé, en conservant les noms propres,
-    # les scores et les liens vers la source d'origine.
-    title_fr = translate_to_french(original_title)
-    summary_fr = translate_to_french(original_summary)
+    # La publication est bloquée si la traduction obligatoire échoue :
+    # aucun titre ou résumé anglais ne doit être envoyé dans Discord.
+    try:
+        title_fr = translate_to_french(original_title)
+        summary_fr = translate_to_french(original_summary)
+    except TranslationError as error:
+        print(
+            f"[{category}] Article ignoré : traduction française obligatoire "
+            f"indisponible ({original_title}) — {error}"
+        )
+        return None
 
     labels = {
         "actualites": "📰 ACTUALITÉ GENTLE MATES",
@@ -650,10 +680,8 @@ def build_item(entry, category):
     if summary_fr:
         lines.append(f"<b>Résumé :</b> {summary_fr}")
     elif original_summary:
-        lines.append(
-            f"<b>Résumé original (traduction indisponible) :</b> "
-            f"{original_summary}"
-        )
+        # Garde-fou : cette branche ne doit pas publier de résumé non traduit.
+        raise TranslationError("Résumé non traduit : publication interdite.")
     else:
         lines.append(
             "<b>Résumé :</b> aucun résumé détaillé fourni par la source."
