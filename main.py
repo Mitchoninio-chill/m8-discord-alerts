@@ -859,26 +859,6 @@ def main():
             f"dans {filename}"
         )
 
-    print("\n--- CALENDRIER HEBDOMADAIRE ---")
-    try:
-        calendar_item = build_weekly_calendar_item()
-        calendar_title = "Gentle Mates — Calendrier hebdomadaire"
-        calendar_description = (
-            "Planning des matchs Gentle Mates du lundi au dimanche, "
-            "horaires de Paris."
-        )
-        calendar_rss = create_rss(
-            [calendar_item],
-            calendar_title,
-            calendar_description,
-        )
-        write_file(FEED_FILES["calendrier"], calendar_rss)
-        print(f"Calendrier hebdomadaire enregistré dans {FEED_FILES['calendrier']}")
-    except Exception as error:
-        # A calendar-source outage must never block the three existing RSS feeds.
-        print(f"AVERTISSEMENT calendrier indisponible : {error}")
-        print("Les flux actualités, matchs et transferts restent publiables.")
-
     print("\n====================================")
     print("   GENERATION TERMINEE")
     print("====================================")
