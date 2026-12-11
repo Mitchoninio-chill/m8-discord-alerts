@@ -746,7 +746,8 @@ def create_rss(items, title, description):
             f"<link>{xml_escape(item['link'])}</link>",
             f"<description>{xml_escape(item['description'])}</description>",
             f"<guid isPermaLink=\"false\">{item['guid']}</guid>",
-            f"<pubDate>{format_datetime(item['published'])}</pubDate>",
+            # RSS date marks when this formatted alert is emitted; the original article date stays in the description.
+            f"<pubDate>{format_datetime(now)}</pubDate>",
             "</item>",
         ])
 
