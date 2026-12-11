@@ -161,16 +161,17 @@ def build_calendar_item():
     )
 
     events = fetch_all_events()
+    # Afficher toute la semaine, y compris les matchs déjà joués :
+    # cela évite de faire disparaître les rencontres du jour après leur heure.
     weekly_events = [
         event for event in events
-        if now_paris <= event["start"] < week_end
-        and event["start"] >= week_start
+        if week_start <= event["start"] < week_end
     ]
     weekly_events.sort(key=lambda event: event["start"])
 
     lines = [
-        "**📅 CALENDRIER HEBDOMADAIRE — GENTLE MATES**",
-        f"**Semaine du {monday.strftime('%d/%m/%Y')} au {sunday.strftime('%d/%m/%Y')}**",
+        "CALENDRIER HEBDOMADAIRE — GENTLE MATES",
+        f"Semaine : {monday.strftime('%d/%m/%Y')} au {sunday.strftime('%d/%m/%Y')}",
         "",
     ]
 
@@ -180,45 +181,36 @@ def build_calendar_item():
             event for event in weekly_events
             if event["start"].date() == day_date
         ]
-        lines.append(f"**{day_name} {day_date.strftime('%d/%m')}**")
 
-        if not day_events:
-            lines.append("Aucun match annoncé dans les calendriers suivis.")
-        else:
+        if day_events:
             for event in day_events:
+                opponent = event["summary"].strip()
                 lines.append(
-                    f"• **{event['start'].strftime('%H:%M')}** — "
-                    f"**{event['game']}** : {event['summary']}"
+                    f"{day_name} {day_date.strftime('%d/%m')}  |  "
+                    f"{event['start'].strftime('%H:%M')}  |  "
+                    f"{event['game']}  |  {opponent}"
                 )
-                competition = (event.get("description") or "").split("\n", 1)[0].strip()
-                if competition:
-                    lines.append(f"  Compétition : {competition[:180]}")
-
-        lines.append("")
-
-    if not weekly_events:
-        lines.extend([
-            "**Aucun match à venir n'est actuellement annoncé cette semaine "
-            "dans les calendriers suivis.**",
-            "",
-        ])
+        else:
+            lines.append(
+                f"{day_name} {day_date.strftime('%d/%m')}  |  Aucun match annoncé"
+            )
 
     lines.extend([
-        "**Disciplines couvertes actuellement :** Call of Duty, Counter-Strike 2, "
-        "Rocket League, VALORANT et VALORANT Game Changers.",
-        "**Horaires :** heure de Paris.",
         "",
-        "━━━━━━━━━━━━━━━━━━━━━━━━━━",
+        "Disciplines suivies : COD, CS2, Rocket League, VALORANT, VALORANT GC.",
+        "Horaires : heure de Paris.",
     ])
 
-    description = "\n".join(lines)
+    # Deux espaces avant chaque retour forcent l'affichage sur une nouvelle
+    # ligne dans les rendus Markdown d'embed Discord.
+    description = "  \\n".join(lines)
     guid = hashlib.sha256(
-        f"gentle-mates-weekly-calendar-v1:{monday}".encode("utf-8")
+        f"gentle-mates-weekly-calendar-v2:{monday}".encode("utf-8")
     ).hexdigest()
 
     return {
-        "title": f"📅 Gentle Mates — Calendrier du {monday.strftime('%d/%m/%Y')}",
-        "link": FEED_HOME,
+        "title": f"Gentle Mates — Calendrier du {monday.strftime('%d/%m/%Y')}",
+        "link": "",
         "description": description,
         "guid": guid,
         "published": now_utc,
@@ -237,7 +229,7 @@ def create_rss(item):
         f"<lastBuildDate>{format_datetime(now)}</lastBuildDate>",
         "<item>",
         f"<title>{escape(item['title'])}</title>",
-        f"<link>{escape(item['link'])}</link>",
+        *( [f"<link>{escape(item['link'])}</link>"] if item.get("link") else [] ),
         f"<description>{escape(item['description'])}</description>",
         f"<guid isPermaLink=\"false\">{item['guid']}</guid>",
         f"<pubDate>{format_datetime(now)}</pubDate>",
