@@ -123,6 +123,7 @@ ROSTER_ANNOUNCEMENT_PHRASES = [
     "devoile ses rosters",
     "devoile son roster",
     "confirms valorant roster",
+    "confirm valorant roster",
     "confirm roster",
     "completed roster",
     "complete roster",
