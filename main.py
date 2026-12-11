@@ -621,7 +621,7 @@ def build_item(entry, category):
 
     if category == "matchs":
         score = re.search(
-            r"(?<!\\d)(\\d+)\\s*[-–—:]\\s*(\\d+)(?!\\d)",
+            r"(?<!\d)(\d+)\s*[-–—:]\s*(\d+)(?!\d)",
             original_title
         )
         if score:
