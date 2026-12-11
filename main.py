@@ -578,9 +578,12 @@ def detect_game(text):
 # CONSTRUCTION DES ARTICLES
 # ============================================================
 
+GUID_FORMAT_VERSION = "discord-markdown-v2"
+
+
 def make_guid(url):
     return hashlib.sha256(
-        url.encode("utf-8")
+        f"{GUID_FORMAT_VERSION}:{url}".encode("utf-8")
     ).hexdigest()
 
 
@@ -641,13 +644,14 @@ def build_item(entry, category):
     }
 
     lines = [
-        f"<b>{labels[category]}</b>",
-        f"<b>Information :</b> {title_fr}",
+        f"**{labels[category]}**",
+        "",
+        f"**Information :** {title_fr}",
     ]
 
     game = detect_game(original_title + " " + original_summary)
     if game != "Non précisé":
-        lines.append(f"<b>Jeu :</b> {game}")
+        lines.append(f"**Jeu :** {game}")
 
     if category == "matchs":
         score = re.search(
@@ -656,12 +660,12 @@ def build_item(entry, category):
         )
         if score:
             lines.append(
-                f"<b>Score mentionné par la source :</b> "
+                f"**Score mentionné par la source :** "
                 f"{score.group(1)} – {score.group(2)}"
             )
 
         lines.append(
-            "<b>À noter :</b> résultat ou information de match "
+            "**À noter :** résultat ou information de match "
             "rapporté par la source ; ce flux ne constitue pas un tableau "
             "de score en direct."
         )
@@ -669,30 +673,34 @@ def build_item(entry, category):
     if category == "transferts":
         if is_rumor(original_title):
             lines.append(
-                "<b>Statut :</b> ⚠️ Rumeur — information à confirmer"
+                "**Statut :** ⚠️ Rumeur — information à confirmer"
             )
         else:
             lines.append(
-                "<b>Statut :</b> Information publiée — confirmation officielle "
+                "**Statut :** Information publiée — confirmation officielle "
                 "à vérifier auprès du club ou du joueur."
             )
 
     if summary_fr:
-        lines.append(f"<b>Résumé :</b> {summary_fr}")
+        lines.extend(["", f"**Résumé :** {summary_fr}"])
     elif original_summary:
         # Garde-fou : cette branche ne doit pas publier de résumé non traduit.
         raise TranslationError("Résumé non traduit : publication interdite.")
     else:
-        lines.append(
-            "<b>Résumé :</b> aucun résumé détaillé fourni par la source."
-        )
+        lines.extend([
+            "",
+            "**Résumé :** aucun résumé détaillé fourni par la source."
+        ])
 
     lines.extend([
-        f"<b>Publication :</b> {published.strftime('%d/%m/%Y à %H:%M UTC')}",
-        f'<b>Source :</b> <a href="{url}">Consulter l’article original</a>',
+        "",
+        f"**Publication :** {published.strftime('%d/%m/%Y à %H:%M UTC')}",
+        f"**Source :** [Consulter l’article original]({url})",
+        "",
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━",
     ])
 
-    description = "<br/>".join(lines)
+    description = "\n".join(lines)
 
     return {
         "title": title_fr,
