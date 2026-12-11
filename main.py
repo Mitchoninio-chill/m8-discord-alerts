@@ -1,10 +1,12 @@
 
 import hashlib
 import html
+import json
 import re
 import time
 import unicodedata
 import urllib.parse
+import urllib.request
 from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime
 
@@ -477,6 +479,79 @@ def fetch_feed(query, lang, country):
 
 
 # ============================================================
+# TRADUCTION AUTOMATIQUE EN FRANCAIS
+# ============================================================
+
+_TRANSLATION_CACHE = {}
+
+
+def translate_to_french(text):
+    """Traduit un titre ou un résumé en français, sans bloquer le flux si l'API échoue."""
+    text = (text or "").strip()
+
+    if not text:
+        return ""
+
+    if text in _TRANSLATION_CACHE:
+        return _TRANSLATION_CACHE[text]
+
+    try:
+        query = urllib.parse.urlencode({
+            "client": "gtx",
+            "sl": "auto",
+            "tl": "fr",
+            "dt": "t",
+            "q": text[:4500],
+        })
+        url = "https://translate.googleapis.com/translate_a/single?" + query
+        request = urllib.request.Request(
+            url,
+            headers={"User-Agent": "Mozilla/5.0 GentleMatesRSS/1.0"}
+        )
+
+        with urllib.request.urlopen(request, timeout=15) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+
+        translated = "".join(
+            part[0]
+            for part in (payload[0] or [])
+            if part and part[0]
+        ).strip()
+
+        result = translated or text
+
+    except Exception as error:
+        print(f"Traduction indisponible : {error}")
+        result = text
+
+    _TRANSLATION_CACHE[text] = result
+    return result
+
+
+def detect_game(text):
+    text = normalize(text)
+
+    game_names = [
+        ("VALORANT", ["valorant"]),
+        ("Counter-Strike 2", ["counter strike", "counter-strike", "cs2", "csgo"]),
+        ("Call of Duty", ["call of duty"]),
+        ("Rainbow Six Siege", ["rainbow six"]),
+        ("Rocket League", ["rocket league"]),
+        ("League of Legends", ["league of legends"]),
+        ("Fortnite", ["fortnite"]),
+        ("Apex Legends", ["apex legends"]),
+        ("Overwatch", ["overwatch"]),
+        ("Trackmania", ["trackmania"]),
+    ]
+
+    for name, keywords in game_names:
+        if contains_keyword(text, keywords):
+            return name
+
+    return "Non précisé"
+
+
+# ============================================================
 # CONSTRUCTION DES ARTICLES
 # ============================================================
 
@@ -499,13 +574,13 @@ def clean_description(description):
 
 
 def build_item(entry, category):
-    title = entry.get("title", "").strip()
+    original_title = entry.get("title", "").strip()
     url = entry.get("link", "").strip()
 
-    if not title or not url:
+    if not original_title or not url:
         return None
 
-    if not is_relevant(title, url, category):
+    if not is_relevant(original_title, url, category):
         return None
 
     published = get_entry_date(entry)
@@ -520,18 +595,79 @@ def build_item(entry, category):
     if published < age_limit:
         return None
 
-    description = clean_description(
+    original_summary = clean_description(
         entry.get("summary", "")
     )
 
-    if category == "transferts" and is_rumor(title):
-        description = (
-            "[RUMEUR / INFORMATION À CONFIRMER] "
-            + description
+    # Traduire le titre et le résumé, en conservant les noms propres,
+    # les scores et les liens vers la source d'origine.
+    title_fr = translate_to_french(original_title)
+    summary_fr = translate_to_french(original_summary)
+
+    labels = {
+        "actualites": "📰 ACTUALITÉ GENTLE MATES",
+        "matchs": "🎮 MATCH GENTLE MATES",
+        "transferts": "🔄 TRANSFERT / ROSTER GENTLE MATES",
+    }
+
+    lines = [
+        f"<b>{labels[category]}</b>",
+        f"<b>Information :</b> {title_fr}",
+    ]
+
+    game = detect_game(original_title + " " + original_summary)
+    if game != "Non précisé":
+        lines.append(f"<b>Jeu :</b> {game}")
+
+    if category == "matchs":
+        score = re.search(
+            r"(?<!\\d)(\\d+)\\s*[-–—:]\\s*(\\d+)(?!\\d)",
+            original_title
+        )
+        if score:
+            lines.append(
+                f"<b>Score mentionné par la source :</b> "
+                f"{score.group(1)} – {score.group(2)}"
+            )
+
+        lines.append(
+            "<b>À noter :</b> résultat ou information de match "
+            "rapporté par la source ; ce flux ne constitue pas un tableau "
+            "de score en direct."
         )
 
+    if category == "transferts":
+        if is_rumor(original_title):
+            lines.append(
+                "<b>Statut :</b> ⚠️ Rumeur — information à confirmer"
+            )
+        else:
+            lines.append(
+                "<b>Statut :</b> Information publiée — confirmation officielle "
+                "à vérifier auprès du club ou du joueur."
+            )
+
+    if summary_fr:
+        lines.append(f"<b>Résumé :</b> {summary_fr}")
+    elif original_summary:
+        lines.append(
+            f"<b>Résumé original (traduction indisponible) :</b> "
+            f"{original_summary}"
+        )
+    else:
+        lines.append(
+            "<b>Résumé :</b> aucun résumé détaillé fourni par la source."
+        )
+
+    lines.extend([
+        f"<b>Publication :</b> {published.strftime('%d/%m/%Y à %H:%M UTC')}",
+        f'<b>Source :</b> <a href="{url}">Consulter l’article original</a>',
+    ])
+
+    description = "<br/>".join(lines)
+
     return {
-        "title": title,
+        "title": title_fr,
         "link": url,
         "description": description,
         "published": published,
